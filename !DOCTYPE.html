@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuimiLab - Mezclas y Separación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdfa;
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone.over {
+            border: 3px dashed #0d9488;
+            background-color: #ccfbf1;
+        }
+
+        .lab-beaker {
+            position: relative;
+            width: 100px;
+            height: 120px;
+            border: 4px solid #475569;
+            border-top: none;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            overflow: hidden;
+        }
+
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60%;
+            transition: all 1s ease;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-teal-600 text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-flask"></i> QuimiLab
+            </h1>
+            <div class="hidden md:flex gap-6 font-medium">
+                <button onclick="showSection('inicio')" class="hover:text-teal-200">Inicio</button>
+                <button onclick="showSection('teoria')" class="hover:text-teal-200">Aprende</button>
+                <button onclick="showSection('laboratorio')" class="hover:text-teal-200">Simulador</button>
+                <button onclick="showSection('trivia')" class="hover:text-teal-200">Desafío</button>
+            </div>
+            <button class="md:hidden text-2xl" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio" class="section-content">
+            <div class="flex flex-col md:flex-row items-center gap-12 py-10">
+                <div class="md:w-1/2 space-y-6">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-teal-700">Explora el mundo de la Química</h2>
+                    <p class="text-lg text-slate-600">Descubre cómo se mezclan las sustancias y cómo podemos separarlas usando la ciencia. Diseñado especialmente para estudiantes de 9° grado.</p>
+                    <div class="flex gap-4">
+                        <button onclick="showSection('teoria')" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transition">¡Empezar a aprender!</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-64 h-64 bg-teal-100 rounded-full flex items-center justify-center animate-pulse">
+                        <i class="fas fa-microscope text-teal-600 text-9xl"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TEORÍA -->
+        <section id="teoria" class="section-content hidden space-y-8">
+            <h2 class="text-3xl font-bold text-center text-teal-800">¿Qué es una Mezcla?</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto">Una mezcla es la unión de dos o más sustancias donde cada una mantiene sus propiedades químicas.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Homogénea -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border-t-8 border-orange-400">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-circle text-orange-400"></i> Homogénea
+                    </h3>
+                    <p class="mb-4">No se pueden distinguir sus componentes a simple vista. Se ve uniforme.</p>
+                    <div class="bg-slate-100 p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-16 h-16 bg-blue-200 rounded-full flex items-center justify-center text-blue-600">
+                            <i class="fas fa-mug-hot"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold">Ejemplo:</span> Café con azúcar o Aire.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heterogénea -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border-t-8 border-purple-400">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-braille text-purple-400"></i> Heterogénea
+                    </h3>
+                    <p class="mb-4">Sus componentes se ven a simple vista. Tiene varias fases.</p>
+                    <div class="bg-slate-100 p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center text-green-600">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold">Ejemplo:</span> Ensalada o Agua con arena.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-3xl font-bold text-center text-teal-800 pt-10">Métodos de Separación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Métodos -->
+                <div class="method-card bg-white p-4 rounded-xl shadow border border-slate-100 text-center">
+                    <i class="fas fa-filter text-4xl text-teal-500 mb-2"></i>
+                    <h4 class="font-bold">Filtración</h4>
+                    <p class="text-sm">Separa un sólido de un líquido mediante un filtro. (Café)</p>
+                </div>
+                <div class="method-card bg-white p-4 rounded-xl shadow border border-slate-100 text-center">
+                    <i class="fas fa-tint-slash text-4xl text-blue-500 mb-2"></i>
+                    <h4 class="font-bold">Decantación</h4>
+                    <p class="text-sm">Separa líquidos de diferente densidad. (Agua y Aceite)</p>
+                </div>
+                <div class="method-card bg-white p-4 rounded-xl shadow border border-slate-100 text-center">
+                    <i class="fas fa-magnet text-4xl text-red-500 mb-2"></i>
+                    <h4 class="font-bold">Imantación</h4>
+                    <p class="text-sm">Usa imanes para separar metales de otros sólidos. (Arena y Hierro)</p>
+                </div>
+                <div class="method-card bg-white p-4 rounded-xl shadow border border-slate-100 text-center">
+                    <i class="fas fa-sun text-4xl text-yellow-500 mb-2"></i>
+                    <h4 class="font-bold">Evaporación</h4>
+                    <p class="text-sm">Se calienta la mezcla hasta que el líquido se evapora. (Agua con Sal)</p>
+                </div>
+                <div class="method-card bg-white p-4 rounded-xl shadow border border-slate-100 text-center">
+                    <i class="fas fa-th text-4xl text-amber-600 mb-2"></i>
+                    <h4 class="font-bold">Tamizado</h4>
+                    <p class="text-sm">Separa sólidos de diferentes tamaños con una malla. (Arena y Piedras)</p>
+                </div>
+                <div class="method-card bg-white p-4 rounded-xl shadow border border-slate-100 text-center">
+                    <i class="fas fa-vial text-4xl text-purple-500 mb-2"></i>
+                    <h4 class="font-bold">Destilación</h4>
+                    <p class="text-sm">Separa líquidos con diferentes puntos de ebullición. (Alcohol y Agua)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN LABORATORIO SIMULADOR -->
+        <section id="laboratorio" class="section-content hidden space-y-8">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-bold text-teal-800">Laboratorio Virtual</h2>
+                <p class="text-slate-600">Arrastra la mezcla al método de separación correcto.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 justify-center items-start">
+                <!-- Mezclas a arrastrar -->
+                <div class="w-full md:w-1/3 bg-white p-6 rounded-2xl shadow-lg border-2 border-dashed border-teal-200">
+                    <h3 class="font-bold mb-4 text-center">Mezclas por Separar</h3>
+                    <div class="space-y-4" id="mixtureContainer">
+                        <div draggable="true" ondragstart="drag(event)" id="mix-magnet" data-target="magnet" class="p-4 bg-red-50 rounded-lg cursor-move border border-red-200 flex items-center gap-3">
+                            <i class="fas fa-cube text-red-400"></i> Arena + Clips de Hierro
+                        </div>
+                        <div draggable="true" ondragstart="drag(event)" id="mix-filter" data-target="filter" class="p-4 bg-blue-50 rounded-lg cursor-move border border-blue-200 flex items-center gap-3">
+                            <i class="fas fa-glass-water text-blue-400"></i> Agua + Arena
+                        </div>
+                        <div draggable="true" ondragstart="drag(event)" id="mix-evap" data-target="evap" class="p-4 bg-yellow-50 rounded-lg cursor-move border border-yellow-200 flex items-center gap-3">
+                            <i class="fas fa-snowflake text-yellow-400"></i> Agua + Sal
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zonas de soltar (Métodos) -->
+                <div class="w-full md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div ondrop="drop(event)" ondragover="allowDrop(event)" data-method="filter" class="drop-zone h-40 bg-white rounded-2xl flex flex-col items-center justify-center border-2 border-slate-200 transition">
+                        <i class="fas fa-filter text-3xl text-slate-400 mb-2"></i>
+                        <span class="font-bold text-slate-500 text-center px-4">FILTRACIÓN</span>
+                        <div class="success-mark hidden text-green-500 font-bold">¡CORRECTO!</div>
+                    </div>
+                    <div ondrop="drop(event)" ondragover="allowDrop(event)" data-method="magnet" class="drop-zone h-40 bg-white rounded-2xl flex flex-col items-center justify-center border-2 border-slate-200 transition">
+                        <i class="fas fa-magnet text-3xl text-slate-400 mb-2"></i>
+                        <span class="font-bold text-slate-500 text-center px-4">IMANTACIÓN</span>
+                        <div class="success-mark hidden text-green-500 font-bold">¡CORRECTO!</div>
+                    </div>
+                    <div ondrop="drop(event)" ondragover="allowDrop(event)" data-method="evap" class="drop-zone h-40 bg-white rounded-2xl flex flex-col items-center justify-center border-2 border-slate-200 transition">
+                        <i class="fas fa-sun text-3xl text-slate-400 mb-2"></i>
+                        <span class="font-bold text-slate-500 text-center px-4">EVAPORACIÓN</span>
+                        <div class="success-mark hidden text-green-500 font-bold">¡CORRECTO!</div>
+                    </div>
+                    <div class="bg-teal-50 rounded-2xl p-6 flex flex-col items-center justify-center border border-teal-100">
+                        <p class="text-sm text-center mb-2">Progreso del Lab:</p>
+                        <div class="w-full bg-slate-200 rounded-full h-4">
+                            <div id="labProgress" class="bg-teal-500 h-4 rounded-full transition-all" style="width: 0%"></div>
+                        </div>
+                        <button onclick="resetLab()" class="mt-4 text-teal-600 text-sm font-bold underline">Reiniciar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TRIVIA (ESTILO ICFES) -->
+        <section id="trivia" class="section-content hidden max-w-2xl mx-auto space-y-6">
+            <div class="bg-white p-8 rounded-3xl card-shadow">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-teal-600 font-bold">Pregunta <span id="qNum">1</span> de 5</span>
+                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-bold">Puntos: <span id="score">0</span></span>
+                </div>
+                
+                <h3 id="questionText" class="text-xl font-bold mb-6">¿Qué método usarías para separar una mezcla de agua y aceite?</h3>
+                
+                <div class="space-y-3" id="optionsContainer">
+                    <!-- Opciones se cargan con JS -->
+                </div>
+
+                <div id="feedback" class="mt-6 p-4 rounded-xl hidden text-center font-bold"></div>
+                
+                <button id="nextBtn" onclick="nextQuestion()" class="w-full mt-6 bg-slate-800 text-white py-4 rounded-xl font-bold hidden">Siguiente Pregunta</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Móvil -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t flex justify-around p-3 text-teal-600">
+        <button onclick="showSection('inicio')" class="flex flex-col items-center"><i class="fas fa-home"></i><span class="text-xs">Inicio</span></button>
+        <button onclick="showSection('teoria')" class="flex flex-col items-center"><i class="fas fa-book"></i><span class="text-xs">Aprende</span></button>
+        <button onclick="showSection('laboratorio')" class="flex flex-col items-center"><i class="fas fa-vial"></i><span class="text-xs">Lab</span></button>
+        <button onclick="showSection('trivia')" class="flex flex-col items-center"><i class="fas fa-gamepad"></i><span class="text-xs">Trivia</span></button>
+    </div>
+
+    <!-- Modales / Mensajes -->
+    <div id="congratsModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-[100] p-4">
+        <div class="bg-white p-8 rounded-3xl text-center max-w-sm w-full">
+            <div class="text-6xl mb-4 text-yellow-500">🏆</div>
+            <h3 class="text-2xl font-bold mb-2">¡Increíble!</h3>
+            <p class="text-slate-600 mb-6" id="modalResultText">Has terminado el desafío con un gran puntaje.</p>
+            <button onclick="location.reload()" class="w-full bg-teal-600 text-white py-3 rounded-xl font-bold">Volver a Empezar</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Gestión de Secciones ---
+        function showSection(id) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // --- Simulador de Laboratorio (Drag & Drop) ---
+        let solved = 0;
+        const totalToSolve = 3;
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('over');
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const dropZone = ev.currentTarget;
+            dropZone.classList.remove('over');
+            
+            const dataId = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(dataId);
+            
+            if (dropZone.getAttribute('data-method') === draggedElement.getAttribute('data-target')) {
+                // Correcto
+                dropZone.classList.add('bg-green-100', 'border-green-500');
+                dropZone.querySelector('.success-mark').classList.remove('hidden');
+                dropZone.querySelector('i').classList.add('text-green-600');
+                draggedElement.classList.add('opacity-0', 'pointer-events-none');
+                
+                solved++;
+                document.getElementById('labProgress').style.width = (solved/totalToSolve * 100) + '%';
+                
+                if (solved === totalToSolve) {
+                    setTimeout(() => {
+                        alert("🧪 ¡Felicidades! Has separado todas las mezclas correctamente.");
+                    }, 500);
+                }
+            } else {
+                // Incorrecto
+                dropZone.classList.add('bg-red-50', 'border-red-300');
+                setTimeout(() => {
+                    dropZone.classList.remove('bg-red-50', 'border-red-300');
+                }, 800);
+            }
+        }
+
+        function resetLab() {
+            solved = 0;
+            document.getElementById('labProgress').style.width = '0%';
+            document.querySelectorAll('.drop-zone').forEach(dz => {
+                dz.classList.remove('bg-green-100', 'border-green-500');
+                dz.querySelector('.success-mark').classList.add('hidden');
+                dz.querySelector('i').classList.remove('text-green-600');
+            });
+            document.querySelectorAll('#mixtureContainer div').forEach(m => {
+                m.classList.remove('opacity-0', 'pointer-events-none');
+            });
+        }
+
+        // --- Trivia Interactiva ---
+        const questions = [
+            {
+                q: "¿Qué tipo de mezcla es la ensalada de frutas?",
+                options: ["Homogénea", "Heterogénea", "Sustancia Pura", "Gas"],
+                correct: 1
+            },
+            {
+                q: "Si queremos separar arena de piedras pequeñas, el método ideal es:",
+                options: ["Evaporación", "Filtración", "Tamizado", "Imantación"],
+                correct: 2
+            },
+            {
+                q: "Un perfume es un ejemplo de mezcla:",
+                options: ["Homogénea", "Heterogénea", "Sólida", "Inestable"],
+                correct: 0
+            },
+            {
+                q: "¿Cuál es el componente que se encuentra en mayor cantidad en una solución?",
+                options: ["Soluto", "Fase dispersa", "Solvente", "Cristal"],
+                correct: 2
+            },
+            {
+                q: "Para obtener la sal del agua de mar, los salineros usan:",
+                options: ["Destilación", "Filtración", "Evaporación", "Decantación"],
+                correct: 2
+            }
+        ];
+
+        let currentQ = 0;
+        let userScore = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('qNum').innerText = currentQ + 1;
+            document.getElementById('questionText').innerText = q.q;
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-teal-500 hover:bg-teal-50 transition font-medium flex items-center gap-3";
+                btn.innerHTML = `<span class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-sm">${String.fromCharCode(65 + index)}</span> ${opt}`;
+                btn.onclick = () => checkAnswer(index, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx, btn) {
+            const q = questions[currentQ];
+            const feedback = document.getElementById('feedback');
+            const btns = document.getElementById('optionsContainer').children;
+            
+            // Deshabilitar botones
+            for(let b of btns) b.onclick = null;
+
+            if (idx === q.correct) {
+                btn.classList.add('bg-green-100', 'border-green-500');
+                userScore += 10;
+                feedback.innerText = "¡Excelente! Respuesta correcta.";
+                feedback.className = "mt-6 p-4 rounded-xl block text-center font-bold bg-green-100 text-green-700";
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500');
+                btns[q.correct].classList.add('bg-green-50', 'border-green-200');
+                feedback.innerText = "¡Ups! La respuesta correcta era la " + String.fromCharCode(65 + q.correct);
+                feedback.className = "mt-6 p-4 rounded-xl block text-center font-bold bg-red-100 text-red-700";
+            }
+            
+            document.getElementById('score').innerText = userScore;
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('modalResultText').innerText = `Lograste ${userScore} puntos de 50 posibles.`;
+                document.getElementById('congratsModal').classList.remove('hidden');
+            }
+        }
+
+        // Inicializar
+        window.onload = () => {
+            loadQuestion();
+        };
+
+        // Menu móvil toggle (simplificado)
+        document.getElementById('menuBtn').onclick = () => {
+            const menu = document.querySelector('.hidden.md\\:flex');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+            menu.classList.toggle('flex-col');
+            menu.classList.toggle('absolute');
+            menu.classList.toggle('top-16');
+            menu.classList.toggle('left-0');
+            menu.classList.toggle('w-full');
+            menu.classList.toggle('bg-teal-700');
+            menu.classList.toggle('p-4');
+        };
+    </script>
+</body>
+</html>
